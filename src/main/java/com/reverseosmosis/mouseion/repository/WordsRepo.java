@@ -10,4 +10,7 @@ public interface WordsRepo extends JpaRepository<Words, Integer> {
 
   @Query(value = "SELECT * FROM words ORDER BY created_at DESC LIMIT 10", nativeQuery = true)
   List<Words> findTenWordsByDate();
+
+  @Query(value = "SELECT * FROM words ORDER BY RAND() LIMIT 1", nativeQuery = true)
+  List<Words> findRandomWord();
 }

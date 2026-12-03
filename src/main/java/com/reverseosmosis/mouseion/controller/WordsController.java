@@ -66,6 +66,12 @@ public class WordsController {
         wordsMapper.toDtoList(wordService.getTenWordsByDate()), HttpStatus.OK);
   }
 
+  // Find random word
+  @GetMapping(path = "/random")
+  ResponseEntity<List<WordsDto>> getRandomWord() throws EntityNotFoundException {
+    return new ResponseEntity<>(wordsMapper.toDtoList(wordService.getRandomWord()), HttpStatus.OK);
+  }
+
   // Find all words in deck
   @GetMapping("deck/{deckId}")
   ResponseEntity<List<DeckWordDto>> getWordsInDeck(@PathVariable Integer deckId) {
