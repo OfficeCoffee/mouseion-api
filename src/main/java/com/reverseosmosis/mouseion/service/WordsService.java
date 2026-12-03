@@ -40,6 +40,11 @@ public class WordsService {
     return wordsRepository.findTenWordsByDate();
   }
 
+  // Grab random word
+  public List<Words> getRandomWord() throws EntityNotFoundException {
+    return wordsRepository.findRandomWord();
+  }
+
   // Post (Create) a new word
   public Words createWord(PostPutWordsDto postPutWordsDto) throws EntityNotFoundException {
     return wordsRepository.saveAndFlush(wordsMapper.createEntity(postPutWordsDto));
